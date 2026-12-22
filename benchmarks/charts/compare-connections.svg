@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="735" viewBox="0 0 940 735" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" data-revision="697798ae199d">
-<title>Every library and transport, by client connections</title><desc>Same five calls, same Kestrel, clients on the server's 32 cores, 2026-09-28. TCP and gRPC keep 256 requests in flight per connection; HTTP clients await one POST at a time (1 or 100 RPCs). 5 runs of 2 s per point; whiskers span the runs. Data revision 697798ae199d.</desc>
-<rect width="940" height="735" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="534" viewBox="0 0 940 534" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" data-revision="1e8ae9668c91">
+<title>Every library and transport, by client connections</title><desc>Same five calls, same Kestrel, clients on the server's 32 cores, 2026-09-28. TCP keeps 256 requests in flight per connection; HTTP clients await one POST at a time (1 or 100 RPCs). 5 runs of 2 s per point; whiskers span the runs. Data revision 1e8ae9668c91.</desc>
+<rect width="940" height="534" rx="10" fill="#ffffff" stroke="#d1d5db"/>
 <text x="24.0" y="32.0" text-anchor="start" font-size="18" fill="#1f2328" font-weight="600">Every library and transport, by client connections</text>
-<text x="24.0" y="54.0" text-anchor="start" font-size="12" fill="#57606a">Same five calls, same Kestrel, clients on the server's 32 cores, 2026-09-28. TCP and gRPC keep 256 requests in flight</text>
+<text x="24.0" y="54.0" text-anchor="start" font-size="12" fill="#57606a">Same five calls, same Kestrel, clients on the server's 32 cores, 2026-09-28. TCP keeps 256 requests in flight</text>
 <text x="24.0" y="70.0" text-anchor="start" font-size="12" fill="#57606a">per connection; HTTP clients await one POST at a time (1 or 100 RPCs). 5 runs of 2 s per point; whiskers span the runs.</text>
 <text x="86.0" y="114.0" text-anchor="start" font-size="12" fill="#1f2328" font-weight="600">JSON-RPC.Net</text>
 <line x1="86" y1="277.0" x2="610" y2="277.0" stroke="#e5e7eb" stroke-width="1"/>
@@ -238,94 +238,6 @@
 <polygon points="651.0,387.0 656.0,396.0 646.0,396.0" fill="#ffffff" stroke="#0072b2" stroke-width="2" stroke-linejoin="round"/>
 <text x="674.0" y="396.0" text-anchor="start" font-size="11.5" fill="#1f2328">TCP, Content-Length + Json.NET</text>
 <text x="674.0" y="409.0" text-anchor="start" font-size="10.5" fill="#57606a">at 32: 619 k to 741 k</text>
-<text x="86.0" y="516.0" text-anchor="start" font-size="12" fill="#1f2328" font-weight="600">gRPC for .NET</text>
-<line x1="86" y1="679.0" x2="610" y2="679.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="78.0" y="683.0" text-anchor="end" font-size="11" fill="#57606a">10 k</text>
-<line x1="86" y1="665.9" x2="610" y2="665.9" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86" y1="648.6" x2="610" y2="648.6" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86" y1="635.5" x2="610" y2="635.5" stroke="#e5e7eb" stroke-width="1"/>
-<text x="78.0" y="639.5" text-anchor="end" font-size="11" fill="#57606a">100 k</text>
-<line x1="86" y1="622.4" x2="610" y2="622.4" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86" y1="605.1" x2="610" y2="605.1" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86" y1="591.9" x2="610" y2="591.9" stroke="#e5e7eb" stroke-width="1"/>
-<text x="78.0" y="595.9" text-anchor="end" font-size="11" fill="#57606a">1 M</text>
-<line x1="86" y1="578.8" x2="610" y2="578.8" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86" y1="561.5" x2="610" y2="561.5" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86" y1="548.4" x2="610" y2="548.4" stroke="#e5e7eb" stroke-width="1"/>
-<text x="78.0" y="552.4" text-anchor="end" font-size="11" fill="#57606a">10 M</text>
-<line x1="86" y1="535.3" x2="610" y2="535.3" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86" y1="518.0" x2="610" y2="518.0" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86.0" y1="518" x2="86.0" y2="679" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="190.8" y1="518" x2="190.8" y2="679" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="295.6" y1="518" x2="295.6" y2="679" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="400.4" y1="518" x2="400.4" y2="679" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="505.2" y1="518" x2="505.2" y2="679" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="610.0" y1="518" x2="610.0" y2="679" stroke="#e5e7eb" stroke-width="0.6"/>
-<line x1="86" y1="679" x2="610" y2="679" stroke="#57606a"/>
-<text x="86.0" y="695.0" text-anchor="middle" font-size="11" fill="#1f2328">1</text>
-<text x="190.8" y="695.0" text-anchor="middle" font-size="11" fill="#1f2328">2</text>
-<text x="295.6" y="695.0" text-anchor="middle" font-size="11" fill="#1f2328">4</text>
-<text x="400.4" y="695.0" text-anchor="middle" font-size="11" fill="#1f2328">8</text>
-<text x="505.2" y="695.0" text-anchor="middle" font-size="11" fill="#1f2328">16</text>
-<text x="610.0" y="695.0" text-anchor="middle" font-size="11" fill="#1f2328">32</text>
-<polyline points="86.0,629.4 190.8,617.8 295.6,612.5 400.4,611.8 505.2,613.8 610.0,616.4" fill="none" stroke="#d55e00" stroke-width="2"/>
-<line x1="86.0" y1="629.6" x2="86.0" y2="628.7" stroke="#d55e00" stroke-width="3"/>
-<line x1="81.0" y1="629.6" x2="91.0" y2="629.6" stroke="#d55e00" stroke-width="3"/>
-<line x1="81.0" y1="628.7" x2="91.0" y2="628.7" stroke="#d55e00" stroke-width="3"/>
-<line x1="190.8" y1="618.0" x2="190.8" y2="617.7" stroke="#d55e00" stroke-width="3"/>
-<line x1="185.8" y1="618.0" x2="195.8" y2="618.0" stroke="#d55e00" stroke-width="3"/>
-<line x1="185.8" y1="617.7" x2="195.8" y2="617.7" stroke="#d55e00" stroke-width="3"/>
-<line x1="295.6" y1="613.0" x2="295.6" y2="612.4" stroke="#d55e00" stroke-width="3"/>
-<line x1="290.6" y1="613.0" x2="300.6" y2="613.0" stroke="#d55e00" stroke-width="3"/>
-<line x1="290.6" y1="612.4" x2="300.6" y2="612.4" stroke="#d55e00" stroke-width="3"/>
-<line x1="400.4" y1="612.5" x2="400.4" y2="611.4" stroke="#d55e00" stroke-width="3"/>
-<line x1="395.4" y1="612.5" x2="405.4" y2="612.5" stroke="#d55e00" stroke-width="3"/>
-<line x1="395.4" y1="611.4" x2="405.4" y2="611.4" stroke="#d55e00" stroke-width="3"/>
-<line x1="505.2" y1="614.2" x2="505.2" y2="613.3" stroke="#d55e00" stroke-width="3"/>
-<line x1="500.2" y1="614.2" x2="510.2" y2="614.2" stroke="#d55e00" stroke-width="3"/>
-<line x1="500.2" y1="613.3" x2="510.2" y2="613.3" stroke="#d55e00" stroke-width="3"/>
-<line x1="610.0" y1="616.7" x2="610.0" y2="615.4" stroke="#d55e00" stroke-width="3"/>
-<line x1="605.0" y1="616.7" x2="615.0" y2="616.7" stroke="#d55e00" stroke-width="3"/>
-<line x1="605.0" y1="615.4" x2="615.0" y2="615.4" stroke="#d55e00" stroke-width="3"/>
-<circle cx="86.0" cy="629.4" r="4.5" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<circle cx="190.8" cy="617.8" r="4.5" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<circle cx="295.6" cy="612.5" r="4.5" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<circle cx="400.4" cy="611.8" r="4.5" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<circle cx="505.2" cy="613.8" r="4.5" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<circle cx="610.0" cy="616.4" r="4.5" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<line x1="636" y1="529" x2="666" y2="529" stroke="#d55e00" stroke-width="2"/>
-<circle cx="651.0" cy="529.0" r="4" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<text x="674.0" y="533.0" text-anchor="start" font-size="11.5" fill="#1f2328">unary</text>
-<text x="674.0" y="546.0" text-anchor="start" font-size="10.5" fill="#57606a">at 32: 269 k to 290 k</text>
-<polyline points="86.0,654.5 190.8,642.2 295.6,631.2 400.4,619.9 505.2,607.7 610.0,593.9" fill="none" stroke="#d55e00" stroke-width="2" stroke-dasharray="9 5"/>
-<line x1="86.0" y1="655.0" x2="86.0" y2="654.4" stroke="#d55e00" stroke-width="3"/>
-<line x1="81.0" y1="655.0" x2="91.0" y2="655.0" stroke="#d55e00" stroke-width="3"/>
-<line x1="81.0" y1="654.4" x2="91.0" y2="654.4" stroke="#d55e00" stroke-width="3"/>
-<line x1="190.8" y1="642.4" x2="190.8" y2="642.1" stroke="#d55e00" stroke-width="3"/>
-<line x1="185.8" y1="642.4" x2="195.8" y2="642.4" stroke="#d55e00" stroke-width="3"/>
-<line x1="185.8" y1="642.1" x2="195.8" y2="642.1" stroke="#d55e00" stroke-width="3"/>
-<line x1="295.6" y1="631.2" x2="295.6" y2="631.2" stroke="#d55e00" stroke-width="3"/>
-<line x1="290.6" y1="631.2" x2="300.6" y2="631.2" stroke="#d55e00" stroke-width="3"/>
-<line x1="290.6" y1="631.2" x2="300.6" y2="631.2" stroke="#d55e00" stroke-width="3"/>
-<line x1="400.4" y1="620.2" x2="400.4" y2="619.8" stroke="#d55e00" stroke-width="3"/>
-<line x1="395.4" y1="620.2" x2="405.4" y2="620.2" stroke="#d55e00" stroke-width="3"/>
-<line x1="395.4" y1="619.8" x2="405.4" y2="619.8" stroke="#d55e00" stroke-width="3"/>
-<line x1="505.2" y1="608.2" x2="505.2" y2="607.6" stroke="#d55e00" stroke-width="3"/>
-<line x1="500.2" y1="608.2" x2="510.2" y2="608.2" stroke="#d55e00" stroke-width="3"/>
-<line x1="500.2" y1="607.6" x2="510.2" y2="607.6" stroke="#d55e00" stroke-width="3"/>
-<line x1="610.0" y1="594.1" x2="610.0" y2="593.7" stroke="#d55e00" stroke-width="3"/>
-<line x1="605.0" y1="594.1" x2="615.0" y2="594.1" stroke="#d55e00" stroke-width="3"/>
-<line x1="605.0" y1="593.7" x2="615.0" y2="593.7" stroke="#d55e00" stroke-width="3"/>
-<rect x="81.5" y="650.0" width="9.0" height="9.0" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<rect x="186.3" y="637.7" width="9.0" height="9.0" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<rect x="291.1" y="626.7" width="9.0" height="9.0" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<rect x="395.9" y="615.4" width="9.0" height="9.0" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<rect x="500.7" y="603.2" width="9.0" height="9.0" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<rect x="605.5" y="589.4" width="9.0" height="9.0" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<line x1="636" y1="561" x2="666" y2="561" stroke="#d55e00" stroke-width="2" stroke-dasharray="9 5"/>
-<rect x="647.0" y="557.0" width="8" height="8" fill="#ffffff" stroke="#d55e00" stroke-width="2"/>
-<text x="674.0" y="565.0" text-anchor="start" font-size="11.5" fill="#1f2328">bidirectional stream</text>
-<text x="674.0" y="578.0" text-anchor="start" font-size="10.5" fill="#57606a">at 32: 893 k to 913 k</text>
-<text x="348.0" y="725.0" text-anchor="middle" font-size="12" fill="#57606a">client connections (gRPC: channels); each step doubles</text>
-<text x="0.0" y="0.0" text-anchor="middle" font-size="12" fill="#57606a" transform="translate(20 403.5) rotate(-90)">requests per second, log scale, shared by the panels; marker at the median, whisker low to high</text>
+<text x="348.0" y="524.0" text-anchor="middle" font-size="12" fill="#57606a">client connections; each step doubles</text>
+<text x="0.0" y="0.0" text-anchor="middle" font-size="12" fill="#57606a" transform="translate(20 303.0) rotate(-90)">requests per second, log scale; marker at the median, whisker low to high</text>
 </svg>

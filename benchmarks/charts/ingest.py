@@ -54,8 +54,12 @@ ROW_TARGETS = {
     "sjr-newline-stj": "compare/sjr-newline-stj",
     "sjr-cl-stj": "compare/sjr-cl-stj",
     "sjr-cl-newtonsoft": "compare/sjr-cl-newtonsoft",
-    "grpc-unary": "compare/grpc-unary",
-    "grpc-stream": "compare/grpc-stream",
+    # Client-bound: Grpc.Net.Client shares the server's process and cores in these modes, so the rows measure the
+    # client. benchmarks/SplitLoad measures the gRPC server.
+    "grpc-unary": None,
+    "grpc-stream": None,
+    "sweep-grpc-unary": None,
+    "sweep-grpc-stream": None,
     "ours-direct-1": "inprocess/ours-direct-1",
     "sjr-pipe": "inprocess/sjr-pipe",
     "sjr-proxy": "inprocess/sjr-proxy",
@@ -64,7 +68,7 @@ ROW_TARGETS = {
     "scale-valuetask-none": None,
     **{f"scale-diag-{s}-{r}-none": None for s in ("jsmn", "stj", "newtonsoft") for r in ("sync", "task", "valuetask", "yield")},
     **{sid: f"sweep/{sid}" for sid in ("sweep-ours-tcp", "sweep-ours-http-100", "sweep-ours-http-1", "sweep-sjr-newline-stj",
-                                       "sweep-sjr-cl-stj", "sweep-sjr-cl-newtonsoft", "sweep-grpc-unary", "sweep-grpc-stream")},
+                                       "sweep-sjr-cl-stj", "sweep-sjr-cl-newtonsoft")},
 }
 MODES = {"sync", "async", "legacy", "kestrel", "kestrel-async", "compare", "scale", "sweep", "baseline"}
 FILE = re.compile(r"^(?P<stem>[a-z0-9-]+?)-(?P<run>[1-9][0-9]*)\.json$")
@@ -140,8 +144,8 @@ def row_ids(doc):
 
 
 def sweep_id(name):
-    for sid, target in ROW_TARGETS.items():
-        if target and target.startswith("sweep/") and SWEEP_NAMES.get(sid) == name:
+    for sid, known in SWEEP_NAMES.items():
+        if known == name:
             return sid
     raise IngestError(f"sweep series {name!r} has no id")
 
@@ -348,7 +352,7 @@ def ingest(results_dir, data_path=None, conditions=None, source=None, log=print)
         versions = one([json.dumps(d.get("versions"), sort_keys=True) for d in c_docs], "compare versions")
         if versions:
             v = json.loads(versions)
-            sets["compare"]["versions"] = f"StreamJsonRpc {v.get('streamJsonRpc')}, gRPC for .NET {v.get('grpc')}"
+            sets["compare"]["versions"] = f"StreamJsonRpc {v.get('streamJsonRpc')}"
         for key in ("compare", "inprocess"):
             meta(key, c_docs, f"TestServer_Console --compare {seconds:g} ({clients} connections)",
                  f"low, high and median over {runs_text(len(c_docs))}; a single figure is one value that every run rounded to", workers=clients)

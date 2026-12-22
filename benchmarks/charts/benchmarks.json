@@ -191,29 +191,26 @@
       "run_count": 4
     },
     "compare": {
-      "title": "JSON-RPC.Net vs StreamJsonRpc vs gRPC for .NET, {workers} connections",
+      "title": "JSON-RPC.Net vs StreamJsonRpc, {workers} connections",
       "date": "2026-09-28",
       "source": "Hugging Face job 6ab9b3936b030d633f69b0fb, commit 6c3c272",
       "harness": "TestServer_Console --compare 3 (32 connections)",
-      "workload": "the same five calls on the same Kestrel; {workers} connections or channels with 256 requests in flight each; every request carries \"jsonrpc\":\"2.0\"",
+      "workload": "the same five calls on the same Kestrel; {workers} connections with 256 requests in flight each; every request carries \"jsonrpc\":\"2.0\"",
       "conditions": "Hugging Face Jobs cpu-performance, the whole 32-core host (cgroup quota 32 of 32 CPUs), one job on 2026-09-28",
       "policy": "low, high and median over 2 runs; a single figure is one value that every run rounded to",
       "workers": 32,
-      "subtitle": ["Same five calls, same Kestrel, {workers} connections or channels with 256 requests in flight each, {runs_word} 3 s runs.", "Every request carries \"jsonrpc\":\"2.0\" (StreamJsonRpc requires it). Intervals span the runs; a dot is a single value."],
-      "alt": "JSON-RPC.Net vs StreamJsonRpc vs gRPC for .NET at {workers} connections: low-to-high intervals on a log axis, grouped by library, with the in-process paths under a rule",
-      "versions": "StreamJsonRpc 2.25.29, gRPC for .NET 2.84.0",
+      "subtitle": ["Same five calls, same Kestrel, {workers} connections with 256 requests in flight each, {runs_word} 3 s runs.", "Every request carries \"jsonrpc\":\"2.0\" (StreamJsonRpc requires it). Intervals span the runs; a dot is a single value."],
+      "alt": "JSON-RPC.Net vs StreamJsonRpc at {workers} connections: low-to-high intervals on a log axis, grouped by library",
+      "versions": "StreamJsonRpc 2.25.29",
       "groups": [
         { "heading": "JSON-RPC.Net", "rule": false, "series": ["ours-tcp-jsonrpc"] },
-        { "heading": "StreamJsonRpc 2.25", "rule": false, "series": ["sjr-newline-stj", "sjr-cl-stj", "sjr-cl-newtonsoft"] },
-        { "heading": "gRPC for .NET 2.84: its .NET client shares the server's cores", "rule": false, "series": ["grpc-unary", "grpc-stream"] }
+        { "heading": "StreamJsonRpc 2.25", "rule": false, "series": ["sjr-newline-stj", "sjr-cl-stj", "sjr-cl-newtonsoft"] }
       ],
       "series": [
         { "id": "ours-tcp-jsonrpc", "label": "over Kestrel TCP", "note": "raw documents", "family": "ours", "low": 16438116, "high": 16778975, "status": "range", "published": "16.4 M to 16.8 M", "row": "JSON-RPC.Net over Kestrel TCP, raw documents", "median": 16608545.5, "values": [16778975, 16438116], "n": 2, "cpu": { "system": 94.7, "process": 94.6, "clients": 17 } },
         { "id": "sjr-newline-stj", "label": "over Kestrel TCP", "note": "newline framing, System.Text.Json formatter", "family": "theirs", "low": 846928, "high": 878656, "status": "range", "published": "847 k to 879 k", "row": "StreamJsonRpc over Kestrel TCP, newline framing, System.Text.Json formatter", "median": 862792, "values": [846928, 878656], "n": 2, "cpu": { "system": 86.8, "process": 86.8, "clients": 10.1 } },
         { "id": "sjr-cl-stj", "label": "over Kestrel TCP", "note": "Content-Length framing, System.Text.Json formatter", "family": "theirs", "low": 1060037, "high": 1151116, "status": "range", "published": "1.06 M to 1.15 M", "row": "StreamJsonRpc over Kestrel TCP, `Content-Length` framing, System.Text.Json formatter", "median": 1105576.5, "values": [1060037, 1151116], "n": 2, "cpu": { "system": 89.4, "process": 89.4, "clients": 10.1 } },
-        { "id": "sjr-cl-newtonsoft", "label": "over Kestrel TCP", "note": "Content-Length framing, Json.NET formatter (default)", "family": "theirs", "low": 560352, "high": 583191, "status": "range", "published": "560 k to 583 k", "row": "StreamJsonRpc over Kestrel TCP, `Content-Length` framing, Json.NET formatter (its default)", "median": 571771.5, "values": [560352, 583191], "n": 2, "cpu": { "system": 82, "process": 82, "clients": 7.8 } },
-        { "id": "grpc-unary", "label": "unary calls", "note": "HTTP/2 + protobuf, {workers} channels × 256 in flight", "family": "grpc", "low": 157574, "high": 166452, "status": "range", "published": "158 k to 166 k", "row": "gRPC for .NET, unary calls over HTTP/2 (Grpc.Net.Client, {workers} channels × 256 in flight)", "median": 162013, "values": [157574, 166452], "n": 2, "cpu": { "system": 92.7, "process": 92.7 } },
-        { "id": "grpc-stream", "label": "bidirectional stream", "note": "one stream per channel, 256 in flight, batched writes", "family": "grpc", "low": 703425, "high": 732602, "status": "range", "published": "703 k to 733 k", "row": "gRPC for .NET, one bidirectional stream per channel, 256 in flight, batched writes", "median": 718013.5, "values": [703425, 732602], "n": 2, "cpu": { "system": 96.5, "process": 96.5 } }
+        { "id": "sjr-cl-newtonsoft", "label": "over Kestrel TCP", "note": "Content-Length framing, Json.NET formatter (default)", "family": "theirs", "low": 560352, "high": 583191, "status": "range", "published": "560 k to 583 k", "row": "StreamJsonRpc over Kestrel TCP, `Content-Length` framing, Json.NET formatter (its default)", "median": 571771.5, "values": [560352, 583191], "n": 2, "cpu": { "system": 82, "process": 82, "clients": 7.8 } }
       ],
       "machine": "AMD EPYC 7R13 Processor, 32 cores of 32 host CPUs, cgroup quota, Ubuntu 24.04.5 LTS, .NET 10.0.12, Release, Server GC",
       "runtime": ".NET 10.0.12, Release, Server GC",
@@ -251,9 +248,9 @@
       "workload": "the same five calls on the same Kestrel, clients on the server's {cores} cores; each cell warmed for 2 s, then timed",
       "conditions": "Hugging Face Jobs cpu-performance, the whole 32-core host (cgroup quota 32 of 32 CPUs), one job on 2026-09-28",
       "policy": "low, high and median over 5 runs; each run contributes one observation per cell",
-      "subtitle": ["Same five calls, same Kestrel, clients on the server's {cores} cores, {date}. TCP and gRPC keep {pipeline} requests in flight", "per connection; HTTP clients await one POST at a time (1 or 100 RPCs). {runs_text}."],
-      "alt": "Every library and transport by client connections, 1 to {x_max}: three panels on a shared log axis, one per library, with a marker shape and dash per setting and whiskers spanning {runs_word} runs",
-      "x": { "name": "client connections (gRPC: channels)", "values": [1, 2, 4, 8, 16, 32] },
+      "subtitle": ["Same five calls, same Kestrel, clients on the server's {cores} cores, {date}. TCP keeps {pipeline} requests in flight", "per connection; HTTP clients await one POST at a time (1 or 100 RPCs). {runs_text}."],
+      "alt": "Every library and transport by client connections, 1 to {x_max}: two panels on a shared log axis, one per library, with a marker shape and dash per setting and whiskers spanning {runs_word} runs",
+      "x": { "name": "client connections", "values": [1, 2, 4, 8, 16, 32] },
       "series": [
         {
           "id": "sweep-ours-tcp",
@@ -350,38 +347,6 @@
             { "low": 660979, "high": 733715, "median": 686417, "n": 5, "values": [665977, 725538, 686417, 660979, 733715], "status": "range", "cpu": { "system": 87.2, "process": 87.2, "clients": 10.1 }, "published": "661 k to 734 k" },
             { "low": 618631, "high": 740627, "median": 668408, "n": 5, "values": [655445, 740627, 668408, 618631, 717800], "status": "range", "cpu": { "system": 84.8, "process": 84.8, "clients": 9.1 }, "published": "619 k to 741 k" }
           ]
-        },
-        {
-          "id": "sweep-grpc-unary",
-          "name": "gRPC for .NET, unary",
-          "label": "unary",
-          "family": "grpc",
-          "style": 0,
-          "concurrency": "256 calls in flight per channel",
-          "points": [
-            { "low": 136259, "high": 142853, "median": 137954, "n": 5, "values": [137954, 137109, 138886, 142853, 136259], "status": "range", "cpu": { "system": 82.6, "process": 82.5 }, "published": "136 k to 143 k" },
-            { "low": 252190, "high": 255854, "median": 254309, "n": 5, "values": [254309, 255854, 252190, 253783, 255434], "status": "range", "cpu": { "system": 94.1, "process": 94.1 }, "published": "252 k to 256 k" },
-            { "low": 328837, "high": 339254, "median": 336472, "n": 5, "values": [328837, 339254, 336472, 338634, 335192], "status": "range", "cpu": { "system": 93.3, "process": 93.3 }, "published": "329 k to 339 k" },
-            { "low": 337860, "high": 356705, "median": 350513, "n": 5, "values": [350513, 356528, 356705, 346085, 337860], "status": "range", "cpu": { "system": 92.5, "process": 92.5 }, "published": "338 k to 357 k" },
-            { "low": 308571, "high": 323245, "median": 314681, "n": 5, "values": [313991, 308571, 314681, 322720, 323245], "status": "range", "cpu": { "system": 87.9, "process": 87.9 }, "published": "309 k to 323 k" },
-            { "low": 269442, "high": 289596, "median": 274986, "n": 5, "values": [289596, 269442, 275939, 274986, 272509], "status": "range", "cpu": { "system": 88.4, "process": 88.4 }, "published": "269 k to 290 k" }
-          ]
-        },
-        {
-          "id": "sweep-grpc-stream",
-          "name": "gRPC for .NET, bidirectional stream",
-          "label": "bidirectional stream",
-          "family": "grpc",
-          "style": 1,
-          "concurrency": "one stream per channel, 256 in flight, batched writes",
-          "points": [
-            { "low": 35607, "high": 36814, "median": 36543, "n": 5, "values": [36814, 36543, 35607, 36219, 36574], "status": "range", "cpu": { "system": 24.7, "process": 24.7 }, "published": "35.6 k to 36.8 k" },
-            { "low": 69178, "high": 70267, "median": 69901, "n": 5, "values": [70148, 69822, 69178, 69901, 70267], "status": "range", "cpu": { "system": 41.2, "process": 41.2 }, "published": "69.2 k to 70.3 k" },
-            { "low": 125211, "high": 125542, "median": 125414, "n": 5, "values": [125211, 125542, 125256, 125414, 125456], "status": "range", "cpu": { "system": 68.2, "process": 68.2 }, "published": "125 k to 126 k" },
-            { "low": 223925, "high": 228992, "median": 228506, "n": 5, "values": [228992, 228889, 228506, 223925, 227039], "status": "range", "cpu": { "system": 89.8, "process": 89.8 }, "published": "224 k to 229 k" },
-            { "low": 423644, "high": 437574, "median": 434284, "n": 5, "values": [437574, 434284, 436949, 432957, 423644], "status": "range", "cpu": { "system": 96.5, "process": 96.5 }, "published": "424 k to 438 k" },
-            { "low": 893246, "high": 913031, "median": 901600, "n": 5, "values": [893246, 913031, 893936, 901600, 906325], "status": "range", "cpu": { "system": 97.6, "process": 97.6 }, "published": "893 k to 913 k" }
-          ]
         }
       ],
       "run_files": ["sweep.json", "sweep-2.json", "sweep-3.json", "sweep-4.json", "sweep-5.json"],
@@ -392,7 +357,8 @@
       "cores": 32,
       "runtime": ".NET 10.0.12, Release, Server GC",
       "run_count": 5,
-      "harness": "TestServer_Console --sweep 2; one file per run, matched by the pattern in runs"
+      "harness": "TestServer_Console --sweep 2; one file per run, matched by the pattern in runs",
+      "withheld": ["gRPC for .NET, unary", "gRPC for .NET, bidirectional stream"]
     },
     "wasm": {
       "title": "In the browser: interpreter vs AOT",

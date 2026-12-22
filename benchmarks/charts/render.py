@@ -80,7 +80,9 @@ def canonical(obj):
 
 
 def fold_sweep(sweep, runs, names):
-    """Attaches per-cell summaries (low, high, median, n, values) to each sweep series from the raw run files."""
+    """Attaches per-cell summaries (low, high, median, n, values) to each sweep series from the raw run files.
+
+    Series named in sweep["withheld"] stay in the run files and are not published."""
     first = runs[0]
     xs = first["connections"]
     for r in runs:
@@ -89,10 +91,13 @@ def fold_sweep(sweep, runs, names):
     by_name = {s["name"]: [] for s in sweep["series"]}
     if len(by_name) != len(sweep["series"]):
         raise DataError("sweep series names must be unique")
+    withheld = set(sweep.get("withheld", []))
     cpu_by_name = {s["name"]: [] for s in sweep["series"]}
     for r in runs:
         seen = set()
         for s in r["series"]:
+            if s["name"] in withheld:
+                continue
             if s["name"] not in by_name:
                 raise DataError(f"sweep run has an unknown series {s['name']!r}; add it to benchmarks.json")
             if len(s["rpcPerSec"]) != len(xs):
@@ -651,7 +656,7 @@ def sweep_chart(st, subtitle, t, revision, name, width=940):
             ly += 32
         py += panel_h + gap
     out.append(text((x0 + x1) / 2, height - 10, f"{st['x']['name']}; each step doubles", t, size=12, fill=t["muted"], anchor="middle"))
-    out.append(text(0, 0, "requests per second, log scale, shared by the panels; marker at the median, whisker low to high", t, size=12, fill=t["muted"], anchor="middle",
+    out.append(text(0, 0, "requests per second, log scale; marker at the median, whisker low to high", t, size=12, fill=t["muted"], anchor="middle",
                     extra=f' transform="translate(20 {(top + height - 30) / 2:.1f}) rotate(-90)"'))
     out.append("</svg>")
     return "\n".join(out) + "\n"
