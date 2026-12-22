@@ -21,6 +21,8 @@ With `publish` it also builds `benchmarks/Baseline`, sets `JSONRPC_BENCH_RESULTS
 
 Each run's console output is framed by `== BEGIN <mode> <run>` and `== END <mode> <run>`, and at the end every file under `/results` is printed between `== BEGIN <name>.json` and `== END <name>.json`. The whole profile has to finish inside the two-hour timeout that `launch.sh` sets.
 
+The gRPC rows of `--compare` and `--sweep` are kept in the results files and not published: `Grpc.Net.Client` shares the server's process and cores there, so they measure the client. [benchmarks/SplitLoad](../SplitLoad/README.md) measures the gRPC server from a separate process.
+
 ## Republishing
 
 To republish, run `benchmarks/hf/launch.sh <ref> cpu-performance publish`, then `python benchmarks/hf/fetch.py <job id> <dir>` to extract each run's JSON and text. `python benchmarks/charts/ingest.py <dir> --source <job id> --conditions "..."` folds the JSON into benchmarks.json and the sweep files, and `render.py` regenerates the charts, the explorer and the README tables between `<!-- benchmarks:... -->` markers. `render.py --check` fails when any of them is stale.

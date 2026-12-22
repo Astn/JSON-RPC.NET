@@ -81,7 +81,7 @@ The processor does not open a listener or choose framing. A host that reads seve
 
 ## Where it fits
 
-JSON-RPC.Net is a **server** for [JSON-RPC 2.0](https://www.jsonrpc.org/specification). It binds methods, reads documents and writes replies. It does not provide client proxies or server-to-client calls. For a bidirectional RPC framework, [StreamJsonRpc](https://www.nuget.org/packages/StreamJsonRpc) serves a different set of needs; the [comparison](#versus-streamjsonrpc-and-grpc) explains what each benchmark measures.
+JSON-RPC.Net is a **server** for [JSON-RPC 2.0](https://www.jsonrpc.org/specification). It binds methods, reads documents and writes replies. It does not provide client proxies or server-to-client calls. For a bidirectional RPC framework, [StreamJsonRpc](https://www.nuget.org/packages/StreamJsonRpc) serves a different set of needs; the [comparison](#versus-streamjsonrpc) explains what each benchmark measures.
 
 The core has no JSON-library dependency. Its built-in serializer is the default; Json.NET and System.Text.Json are optional packages. The four packages share a version and are MIT licensed:
 
@@ -295,15 +295,15 @@ What changes when the call goes through a real host? `--kestrel` starts Kestrel 
 
 One HTTP POST per call spends most of its time on the round trip: 156 k to 162 k RPC/s, versus 14.4 M to 14.8 M when each POST contains a batch of 100. Raw TCP with 256 pipelined requests reached 18.5 M. The host processes documents in order on each connection; enabling async methods preserves that order. When every method actually suspends, each pipelined request pays for its own continuation, and the TCP row falls to 2.86 M to 2.87 M. The publish job tracks that suspended row for regressions; [the benchmark guide](benchmarks/hf/README.md) describes the gate.
 
-### Versus StreamJsonRpc and gRPC
+### Versus StreamJsonRpc
 
 The comparison needs a little care. [StreamJsonRpc](https://www.nuget.org/packages/StreamJsonRpc) is Microsoft's full bidirectional JSON-RPC framework, used by Visual Studio and language-server tooling. `--compare` gives it and JSON-RPC.Net the same five requests on Kestrel TCP, one connection per core (32 here) and 256 requests in flight per connection. StreamJsonRpc requires `"jsonrpc":"2.0"`, so these requests include it and the JSON-RPC.Net row sits below its other TCP measurements. The rows retain each library's named formatter and framing; they compare complete server paths.
 
-The same run hosts [gRPC for .NET](https://learn.microsoft.com/aspnet/core/grpc/) on Kestrel with the corresponding five calls from [calculator.proto](TestServer_Console/Protos/calculator.proto). Its Grpc.Net.Client uses one channel per core and 256 calls in flight per channel. Each row ran twice for 3 s; the table shows both results as a range.
+Each row ran twice for 3 s; the table shows both results as a range. gRPC for .NET has [its own comparison](#versus-grpc-for-net) below, because it needs a different setup.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/compare-streamjsonrpc-dark.svg">
-  <img alt="JSON-RPC.Net vs StreamJsonRpc vs gRPC for .NET at 32 connections: low-to-high intervals on a log axis, grouped by library, with the in-process paths under a rule" src="benchmarks/charts/compare-streamjsonrpc.svg">
+  <img alt="JSON-RPC.Net vs StreamJsonRpc at 32 connections: low-to-high intervals on a log axis, grouped by library" src="benchmarks/charts/compare-streamjsonrpc.svg">
 </picture>
 
 <!-- benchmarks:compare -->
@@ -313,16 +313,10 @@ The same run hosts [gRPC for .NET](https://learn.microsoft.com/aspnet/core/grpc/
 | StreamJsonRpc over Kestrel TCP, newline framing, System.Text.Json formatter | 847 k to 879 k |
 | StreamJsonRpc over Kestrel TCP, `Content-Length` framing, System.Text.Json formatter | 1.06 M to 1.15 M |
 | StreamJsonRpc over Kestrel TCP, `Content-Length` framing, Json.NET formatter (its default) | 560 k to 583 k |
-| gRPC for .NET, unary calls over HTTP/2 (Grpc.Net.Client, 32 channels × 256 in flight) | 158 k to 166 k |
-| gRPC for .NET, one bidirectional stream per channel, 256 in flight, batched writes | 703 k to 733 k |
 
 <!-- /benchmarks:compare -->
 
 StreamJsonRpc 2.25.29 used its defaults apart from the formatter and framing named in each row. Its fastest row reached 1.06 M to 1.15 M RPC/s; JSON-RPC.Net answered the same five calls at about 15× that rate on the same connections. StreamJsonRpc also provides client proxies, cancellation, progress, marshaled objects and events. JSON-RPC.Net used its built-in serializer while the fastest StreamJsonRpc rows used System.Text.Json. This is a whole-server comparison; JSON-RPC.Net with its System.Text.Json serializer was measured separately and is not in the table.
-
-gRPC for .NET 2.84.0 used default settings except Kestrel's `MaxStreamsPerConnection`, raised to 256 so the pipeline depth was not capped at 100. Protobuf has no `decimal`, so `Test2` used the units/nanos `DecimalValue` message recommended in the gRPC docs; nullable values used proto3 `optional`.
-
-These gRPC rows include Grpc.Net.Client running on the same cores as the server. They measure what a .NET caller and service achieve end to end, while the JSON-RPC TCP rows use a lightweight raw client. In the sweep, one gRPC channel handled 136 k to 143 k unary calls per second and eight handled 338 k to 357 k; additional channels competed with the server for the same cores. The streaming row batched writes (`BufferHint` on every message except the last in a refill) and the server flushed when its input ran dry, matching the TCP handler's once-per-read-group flush.
 
 <details>
 <summary>In-process paths: a direct call, a Pipe pair and a typed proxy (different boundaries, not comparable with the rows above)</summary>
@@ -347,16 +341,34 @@ StreamJsonRpc's server side has no "document in, document out" call, so its in-p
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/compare-connections-dark.svg">
-  <img alt="Every library and transport by client connections, 1 to 32: three panels on a shared log axis, one per library, with a marker shape and dash per setting and whiskers spanning five runs" src="benchmarks/charts/compare-connections.svg">
+  <img alt="Every library and transport by client connections, 1 to 32: two panels on a shared log axis, one per library, with a marker shape and dash per setting and whiskers spanning five runs" src="benchmarks/charts/compare-connections.svg">
 </picture>
 
-What happens between one connection and 32? `--sweep` repeats the networked library and transport paths at each power-of-two connection count (channels for gRPC). The chart uses five 2 s runs per point, a median marker and a low-to-high whisker. Sweep files also record system, process and dedicated TCP-client CPU shares, because a busy client can limit what reaches the server.
+What happens between one connection and 32? `--sweep` repeats the networked library and transport paths at each power-of-two connection count. The chart uses five 2 s runs per point, a median marker and a low-to-high whisker. Sweep files also record system, process and dedicated TCP-client CPU shares, because a busy client can limit what reaches the server.
 
-The sweep ran in the same job as the tables, with a 2 s warm-up and 2 s timed window per cell. The TCP result is near its comparison-table row: JSON-RPC.Net measured 17.3 M to 17.8 M at 32 connections, versus 16.4 M to 16.8 M in the comparison table. The gRPC sweep results are higher: unary 269 k to 290 k versus 158 k to 166 k; streaming 893 k to 913 k versus 703 k to 733 k. The cause is not pinned down, so the comparison table keeps its original figures.
+The sweep ran in the same job as the tables, with a 2 s warm-up and 2 s timed window per cell. The TCP result is near its comparison-table row: JSON-RPC.Net measured 17.3 M to 17.8 M at 32 connections, versus 16.4 M to 16.8 M in the comparison table.
 
-The scaling pattern is the reason for this chart. JSON-RPC.Net over TCP rises from a 1.58 M median at one connection to 17.5 M at 32; batched HTTP goes from 744 k to 14.6 M. StreamJsonRpc gains 5 to 6× from one to 32 connections, with its two `Content-Length` paths leveling off after 16. gRPC unary peaks at eight channels, while its stream climbs to 902 k at 32.
+The scaling pattern is the reason for this chart. JSON-RPC.Net over TCP rises from a 1.58 M median at one connection to 17.5 M at 32; batched HTTP goes from 744 k to 14.6 M. StreamJsonRpc gains 5 to 6× from one to 32 connections, with its two `Content-Length` paths leveling off after 16.
 
 The [benchmark explorer](https://astn.github.io/JSON-RPC.NET/benchmarks/charts/explorer.html) is the same data as an interactive page: toggle series, hover or tab to a point for the exact low, median, high and every run, switch the axis between log and linear, and download the data. It is one self-contained HTML file, [benchmarks/charts/explorer.html](benchmarks/charts/explorer.html), so it also works saved to disk.
+
+### Versus gRPC for .NET
+
+Earlier versions of this README listed [gRPC for .NET](https://learn.microsoft.com/aspnet/core/grpc/) at 158 k to 166 k unary calls and 703 k to 733 k stream messages per second, beside 16.4 M to 16.8 M for JSON-RPC.Net over TCP. Those gRPC figures are withdrawn. `Grpc.Net.Client` ran in the server's process and on its cores, and it was the bottleneck, while the JSON-RPC client was a light loop over prepared bytes. The rows measured a gRPC client against a JSON-RPC server.
+
+[benchmarks/SplitLoad](benchmarks/SplitLoad/README.md) gives the server its own cores and drives both libraries with light clients from the others. These rows come from a desktop (Ryzen 7 7800X3D, server on 4 cores, 2026-12-22, three passes, gRPC for .NET 2.84.0), so compare them with each other and not with the 32-core tables above.
+
+| Workload, 32 connections | JSON-RPC.Net | gRPC for .NET |
+| --- | ---: | ---: |
+| One call per HTTP/2 request, 32 in flight per connection | 881 k to 1.14 M | 729 k to 936 k |
+| One call per HTTP/2 request, 256 in flight per connection | 913 k to 988 k | 759 k to 790 k |
+| Many calls per connection: 256 pipelined over raw TCP, or bidirectional streams of 255 messages | 9.34 M to 10.3 M | 7.54 M to 8.08 M |
+
+Given the same transport, the two servers are close: JSON-RPC.Net was about 20% ahead at the median for single calls, with overlapping ranges at 32 in flight, and about 30% ahead with many calls per connection. The large gap is between sending one call per HTTP request and sending many calls per connection, and both libraries gain about tenfold from it.
+
+With ordinary .NET clients the client sets the pace. One call at a time on 32 connections, `HttpClient` made 89.6 k to 110 k JSON-RPC calls per second over HTTP/1.1 and `Grpc.Net.Client` made 58.3 k to 65.7 k, with the server about half idle in both cases.
+
+These are tiny messages and empty methods over loopback without TLS, so they show protocol overhead and not what an application will see. gRPC also provides deadlines, cancellation, status codes and generated clients, which raw TCP JSON-RPC does not. The [SplitLoad guide](benchmarks/SplitLoad/README.md) lists the limits and how to run it.
 
 ### WebAssembly: in the browser
 

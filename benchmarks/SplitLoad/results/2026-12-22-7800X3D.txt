@@ -1,0 +1,44 @@
+2026-12-22, AMD Ryzen 7 7800X3D (8 cores, 16 threads), Linux container on WSL 2, .NET 10.0.16, h2load 1.64.0
+Server on logical CPUs 0-7 (4 physical cores), load generator on 8-15 (the other 4).
+
+== pass 1
+ready: .NET 10.0.16, 8 processors, server GC True
+probes passed: every reply complete and correct
+JSON-RPC, one call per HTTP/2 POST, h2load, 32 x 32             881,255/s   server  83% busy     7.50 us of server CPU per call
+gRPC unary, h2load, 32 x 32                                     875,519/s   server  88% busy     8.00 us of server CPU per call
+JSON-RPC, one call per HTTP/2 POST, h2load, 32 x 256            956,396/s   server  91% busy     7.64 us of server CPU per call
+gRPC unary, h2load, 32 x 256                                    789,194/s   server  92% busy     9.37 us of server CPU per call
+JSON-RPC, pipelined TCP, raw client, 32 x 256                10,053,291/s   server  97% busy     0.77 us of server CPU per call
+gRPC stream of 255 messages, h2load, 32 x 1                   7,544,685/s   server  88% busy     0.94 us of server CPU per call
+JSON-RPC, one call per HTTP/1.1 POST, HttpClient, 32 x 1         89,622/s   server  50% busy    45.00 us of server CPU per call
+gRPC unary, Grpc.Net.Client, 32 x 1                              65,650/s   server  43% busy    52.96 us of server CPU per call
+gRPC unary, Grpc.Net.Client, 32 x 256                           175,130/s   server  41% busy    18.94 us of server CPU per call
+gRPC stream, Grpc.Net.Client, 32 x 256                          506,555/s   server  61% busy     9.67 us of server CPU per call
+
+== pass 2
+ready: .NET 10.0.16, 8 processors, server GC True
+probes passed: every reply complete and correct
+gRPC stream, Grpc.Net.Client, 32 x 256                          510,642/s   server  58% busy     9.02 us of server CPU per call
+gRPC unary, Grpc.Net.Client, 32 x 256                           176,910/s   server  41% busy    18.52 us of server CPU per call
+gRPC unary, Grpc.Net.Client, 32 x 1                              64,380/s   server  42% busy    51.78 us of server CPU per call
+JSON-RPC, one call per HTTP/1.1 POST, HttpClient, 32 x 1        110,458/s   server  59% busy    42.49 us of server CPU per call
+gRPC stream of 255 messages, h2load, 32 x 1                   7,804,912/s   server  94% busy     0.97 us of server CPU per call
+JSON-RPC, pipelined TCP, raw client, 32 x 256                 9,339,955/s   server  96% busy     0.82 us of server CPU per call
+gRPC unary, h2load, 32 x 256                                    789,809/s   server  90% busy     9.10 us of server CPU per call
+JSON-RPC, one call per HTTP/2 POST, h2load, 32 x 256            988,298/s   server  90% busy     7.31 us of server CPU per call
+gRPC unary, h2load, 32 x 32                                     935,643/s   server  90% busy     7.66 us of server CPU per call
+JSON-RPC, one call per HTTP/2 POST, h2load, 32 x 32           1,139,191/s   server  92% busy     6.48 us of server CPU per call
+
+== pass 3
+ready: .NET 10.0.16, 8 processors, server GC True
+probes passed: every reply complete and correct
+JSON-RPC, one call per HTTP/2 POST, h2load, 32 x 32           1,069,059/s   server  90% busy     6.72 us of server CPU per call
+gRPC unary, h2load, 32 x 32                                     728,796/s   server  81% busy     8.89 us of server CPU per call
+JSON-RPC, one call per HTTP/2 POST, h2load, 32 x 256            912,709/s   server  89% busy     7.82 us of server CPU per call
+gRPC unary, h2load, 32 x 256                                    758,646/s   server  90% busy     9.45 us of server CPU per call
+JSON-RPC, pipelined TCP, raw client, 32 x 256                10,274,083/s   server  95% busy     0.74 us of server CPU per call
+gRPC stream of 255 messages, h2load, 32 x 1                   8,075,595/s   server  85% busy     0.84 us of server CPU per call
+JSON-RPC, one call per HTTP/1.1 POST, HttpClient, 32 x 1         97,174/s   server  51% busy    41.85 us of server CPU per call
+gRPC unary, Grpc.Net.Client, 32 x 1                              58,343/s   server  42% busy    57.53 us of server CPU per call
+gRPC unary, Grpc.Net.Client, 32 x 256                           197,633/s   server  41% busy    16.77 us of server CPU per call
+gRPC stream, Grpc.Net.Client, 32 x 256                          454,542/s   server  60% busy    10.63 us of server CPU per call

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="496" viewBox="0 0 940 496" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" data-revision="697798ae199d">
-<title>JSON-RPC.Net by transport</title><desc>AustinHarris.JsonRpc.AspNetCore on Kestrel, loopback, 32 clients on the server's 32 cores; 3 s runs, intervals span them. HTTP clients await one POST at a time; TCP keeps 256 requests in flight per connection. Data revision 697798ae199d.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="496" viewBox="0 0 940 496" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" data-revision="1e8ae9668c91">
+<title>JSON-RPC.Net by transport</title><desc>AustinHarris.JsonRpc.AspNetCore on Kestrel, loopback, 32 clients on the server's 32 cores; 3 s runs, intervals span them. HTTP clients await one POST at a time; TCP keeps 256 requests in flight per connection. Data revision 1e8ae9668c91.</desc>
 <rect width="940" height="496" rx="10" fill="#0d1117" stroke="#30363d"/>
 <text x="24.0" y="32.0" text-anchor="start" font-size="18" fill="#f0f6fc" font-weight="600">JSON-RPC.Net by transport</text>
 <text x="24.0" y="54.0" text-anchor="start" font-size="12" fill="#9da7b3">AustinHarris.JsonRpc.AspNetCore on Kestrel, loopback, 32 clients on the server's 32 cores; 3 s runs, intervals span them.</text>

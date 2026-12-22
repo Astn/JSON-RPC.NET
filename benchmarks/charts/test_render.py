@@ -294,8 +294,13 @@ class Ingest(unittest.TestCase):
         self.assertEqual(self.series("kestrel", "ours-http-1")["latency_us"], [100, 100])
         self.assertEqual(self.series("inprocess", "sjr-proxy")["latency_us"], [11, 11])
         self.assertEqual(self.series("kestrel", "ours-tcp-async-yield")["published"], "1.5 M")
-        self.assertEqual(self.series("compare", "grpc-stream")["published"], "400 k")
-        self.assertEqual(self.sets["compare"]["versions"], "StreamJsonRpc 2.22.11, gRPC for .NET 2.71.0")
+        self.assertEqual(self.sets["compare"]["versions"], "StreamJsonRpc 2.22.11")
+
+    def test_client_bound_grpc_rows_are_withheld(self):
+        for key in ("compare", "sweep"):
+            self.assertFalse([s["id"] for s in self.sets[key]["series"] if "grpc" in s["id"]], key)
+        for rid in ("grpc-unary", "grpc-stream", "sweep-grpc-unary", "sweep-grpc-stream"):
+            self.assertIn(rid, self.log[0])
 
     def test_metadata(self):
         self.assertEqual(self.after["host"], "AMD EPYC 7R13, 4 cores")
@@ -323,7 +328,8 @@ class Ingest(unittest.TestCase):
             self.assertEqual(json.load(a), json.load(b))
         data = render.load(self.path)
         self.assertEqual(data["sets"]["sweep"]["x"]["values"], [1, 2, 4])
-        self.assertIn("kept in the results files, not published: kestrel-async-http-1", self.log[0])
+        self.assertTrue(self.log[0].startswith("kept in the results files, not published: "))
+        self.assertIn("kestrel-async-http-1", self.log[0].split(": ")[1].split(", "))
 
     def test_sweep_fold_is_kept_in_the_data(self):
         sweep = self.sets["sweep"]
@@ -335,7 +341,7 @@ class Ingest(unittest.TestCase):
         tcp = self.series("sweep", "sweep-ours-tcp")
         self.assertEqual([p["published"] for p in tcp["points"]], ["1 k", "1.8 k", "3 k"])
         self.assertEqual(tcp["points"][0]["cpu"], dict(system=30, process=25, clients=5))
-        self.assertNotIn("clients", self.series("sweep", "sweep-grpc-unary")["points"][0]["cpu"])
+        self.assertNotIn("clients", self.series("sweep", "sweep-ours-http-1")["points"][0]["cpu"])
 
     def test_persisted_sweep_matches_the_fold_from_the_files(self):
         loaded = render.load(self.path)["sets"]["sweep"]

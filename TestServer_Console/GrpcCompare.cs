@@ -16,6 +16,11 @@ namespace TestServer_Console;
 /// Grpc.Net.Client with one channel (one HTTP/2 connection) per client and <c>inFlight</c> calls outstanding on
 /// each, the same shape as the pipelined TCP client. Two rows: unary calls, the way gRPC is normally used, and one
 /// bidirectional stream per channel carrying the same five calls, the closest gRPC has to a pipelined connection.
+/// <para>
+/// In the compare and sweep modes this client shares the server's process, thread pool and cores, and it costs more
+/// CPU than the server does, so those rows measure the client. They are printed for diagnosis and not published;
+/// benchmarks/SplitLoad measures the gRPC server from a separate process.
+/// </para>
 /// </summary>
 internal static class GrpcCompare
 {
@@ -167,7 +172,7 @@ internal static class GrpcCompare
     /// One bidirectional stream per channel: a writer keeps <paramref name="inFlight"/> calls outstanding, a reader
     /// counts and checks the replies. The same five calls, in the same rotation, as every other row. Like the TCP
     /// client, the writer sends whatever has room as one batch: BufferHint on every message but the last, which
-    /// flushes. The server answers each message as it arrives (gRPC's default write, one flush per reply).
+    /// flushes. The server buffers replies while more calls are already queued and flushes when its input runs dry.
     /// </summary>
     internal static async Task<(long count, double seconds, CpuUsage cpu)> StreamRun(int port, int channels, int inFlight, double seconds)
     {

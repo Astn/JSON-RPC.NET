@@ -41,7 +41,8 @@ internal static class CompareBenchmark
     private static readonly string[] Requests = BenchmarkRunner.taskInputs.Select(t => "{\"jsonrpc\":\"2.0\"," + t.Substring(1)).ToArray();
     private static readonly byte[] JsonRpcPrefix = Encoding.UTF8.GetBytes("{\"jsonrpc\":\"2.0\",");
 
-    /// <summary>Warm-up per row before the timed run. At 0.5 s the StreamJsonRpc rows read 15 to 50 % low (tiered JIT); 2 s settles them. The gRPC rows did not move between 0.5 and 2 s.</summary>
+    /// <summary>Warm-up per row before the timed run. At 0.5 s the StreamJsonRpc rows read 15 to 50 % low (tiered JIT); 2 s settles them. The gRPC rows
+    /// are still climbing at 2 s; they are client-bound here and not published (see <see cref="GrpcCompare"/>).</summary>
     private const double Warm = 2;
 
     /// <summary>StreamJsonRpc target with the same five methods as <see cref="CalculatorService"/>.</summary>
@@ -124,13 +125,13 @@ internal static class CompareBenchmark
             // ---- gRPC for .NET on the same Kestrel: HTTP/2 + protobuf, one channel per client
             await GrpcCompare.UnaryRun(grpcPort, clients, pipeline, Warm);
             (count, secs, usage) = await GrpcCompare.UnaryRun(grpcPort, clients, pipeline, seconds);
-            rows.Add(new BenchmarkRunner.ChartRow("gRPC for .NET unary, HTTP/2", count / secs, $"{count,12:N0} RPCs  {clients} channels, {pipeline} calls in flight each  {usage.TrailingText}"));
+            rows.Add(new BenchmarkRunner.ChartRow("gRPC for .NET unary (client-bound)", count / secs, $"{count,12:N0} RPCs  {clients} channels, {pipeline} calls in flight each  {usage.TrailingText}"));
             resultRows.Add(BenchResults.Row("grpc-unary", count / secs, count, usage));
             print($"  gRPC unary done ({count / secs:N0} RPC/s)");
 
             await GrpcCompare.StreamRun(grpcPort, clients, pipeline, Warm);
             (count, secs, usage) = await GrpcCompare.StreamRun(grpcPort, clients, pipeline, seconds);
-            rows.Add(new BenchmarkRunner.ChartRow("gRPC for .NET bidirectional stream", count / secs, $"{count,12:N0} RPCs  {clients} streams, {pipeline} calls in flight each  {usage.TrailingText}"));
+            rows.Add(new BenchmarkRunner.ChartRow("gRPC for .NET stream (client-bound)", count / secs, $"{count,12:N0} RPCs  {clients} streams, {pipeline} calls in flight each  {usage.TrailingText}"));
             resultRows.Add(BenchResults.Row("grpc-stream", count / secs, count, usage));
             print($"  gRPC stream done ({count / secs:N0} RPC/s)");
 
