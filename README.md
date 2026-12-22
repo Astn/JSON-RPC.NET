@@ -33,7 +33,7 @@ Here is a server you can put in one file. Save it as `server.cs`; the `#:` direc
 
 ```csharp
 #:sdk Microsoft.NET.Sdk.Web
-#:package AustinHarris.JsonRpc.AspNetCore@2.0.1
+#:package AustinHarris.JsonRpc.AspNetCore@2.0.2
 
 using AustinHarris.JsonRpc;
 using AustinHarris.JsonRpc.AspNetCore;
@@ -170,7 +170,7 @@ The host owns authentication, authorization, TLS, rate limiting, logging and dea
 
 ## Requirements
 
-The core and both serializer packages target `netstandard2.0`, `netstandard2.1`, `net8.0` and `net10.0`. The ASP.NET Core package targets `net8.0` and `net10.0`. CI tests .NET 8 and .NET 10 on Windows and Linux; the other runtimes can load the `netstandard` assets but are outside that test matrix.
+The core and both serializer packages target `netstandard2.0`, `netstandard2.1`, `net8.0` and `net10.0`. The ASP.NET Core package targets `net8.0` and `net10.0`. A .NET 11 application uses the `net10.0` assets. CI tests .NET 8, .NET 10 and .NET 11 on Windows and Linux; the other runtimes can load the `netstandard` assets but are outside that test matrix.
 
 The reflection binder is not supported under trimming or Native AOT. A trimmed application can lose bound methods. The WebAssembly sample runs in its documented interpreter and AOT configurations, which do not validate `PublishTrimmed` or `PublishAot` for the library. [Versioning and support](#versioning-and-support) has the release policy.
 
@@ -395,18 +395,18 @@ The four 2.x packages are released together at one version; use matching version
 
 Obsolete members warn with a `JSONRPC0xxx` diagnostic and a link to the [replacement](docs/obsoletions.md). They remain warnings through 2.x and are removed in the next major version. [CHANGELOG.md](CHANGELOG.md) records changes. Report vulnerabilities privately through [SECURITY.md](SECURITY.md); use [GitHub issues](https://github.com/Astn/JSON-RPC.NET/issues) for questions and bugs.
 
-CI tests `net8.0` and `net10.0` on Windows and Linux. Other runtimes can load the `netstandard` assets but are outside that test matrix. Trimming and Native AOT remain unsupported until the reflection binder is annotated and validated in CI, planned alongside a source generator for 2.8; a trimmed host today can lose bound methods.
+CI tests .NET 8, .NET 10 and .NET 11 on Windows and Linux. Other runtimes can load the `netstandard` assets but are outside that test matrix. Microsoft ended support for .NET 8 on 2026-11-10; the `net8.0` assets stay, and stay tested, through 2.x. Trimming and Native AOT remain unsupported until the reflection binder is annotated and validated in CI, planned alongside a source generator for 2.8; a trimmed host today can lose bound methods.
 
 ## Building
 
-Use the .NET 10 SDK pinned in `global.json` and the .NET 8 runtime for the `net8.0` tests:
+Use the .NET 11 SDK pinned in `global.json`, and the .NET 8 and .NET 10 runtimes for the tests on those targets:
 
 ```
 dotnet build AustinHarris.JsonRpc.sln
 dotnet test AustinHarris.JsonRpcTestN
 ```
 
-The suite runs protocol cases across the built-in, Json.NET and System.Text.Json serializers, plus parser, dispatch, version-policy and Kestrel tests, on both targets. A Release build of a package project writes its NuGet package under `bin/Release/`. The WebAssembly sample builds without `wasm-tools`; add that workload for AOT.
+The suite runs protocol cases across the built-in, Json.NET and System.Text.Json serializers, plus parser, dispatch, version-policy and Kestrel tests, on all three runtimes. [CONTRIBUTING.md](CONTRIBUTING.md) lists the checks a change has to pass. A Release build of a package project writes its NuGet package under `bin/Release/`. The WebAssembly sample builds without `wasm-tools`; add that workload for AOT.
 
 ### Charts
 

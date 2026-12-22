@@ -19,7 +19,7 @@ The relevant pieces:
 - [wwwroot/index.html](wwwroot/index.html): starts the runtime with `Blazor.start()`, calls
   `DotNet.invokeMethod('WasmHost', 'Process', json)`, and contains the benchmark below.
 
-The sample targets `net10.0` and needs the .NET 10 SDK. It references only the core project, which also
+The sample targets `net10.0` and needs the .NET 11 SDK pinned in `global.json`. It references only the core project, which also
 produces `net8.0`, `netstandard2.1` and `netstandard2.0` assets, has no JSON library dependency, and does not
 use reflection emit, so it runs under the WebAssembly interpreter and under AOT
 (`<RunAOTCompilation>true</RunAOTCompilation>`). The `wasm-tools` workload is needed only for the AOT publish.

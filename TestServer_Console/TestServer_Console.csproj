@@ -16,6 +16,9 @@
     <PackageReference Include="Hardware.Info" Version="101.1.1.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="StreamJsonRpc" Version="2.25.29" />
+    <!-- StreamJsonRpc 2.25.29 brings MessagePack 2.5.302 (GHSA-qhrr-8q5h-9q3h). No benchmark row uses it; the pin
+         keeps the published StreamJsonRpc version and takes the fix. -->
+    <PackageReference Include="MessagePack" Version="2.5.303" />
     <PackageReference Include="Grpc.AspNetCore" Version="2.84.0" />
     <PackageReference Include="Grpc.Net.Client" Version="2.84.0" />
   </ItemGroup>
