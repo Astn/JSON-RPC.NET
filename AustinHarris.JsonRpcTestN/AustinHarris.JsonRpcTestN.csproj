@@ -2,7 +2,9 @@
 
   <PropertyGroup>
     <Copyright>Austin Harris</Copyright>
-    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <!-- net11.0 has no asset of its own in the packages: these tests run the net10.0 assets on the .NET 11 runtime,
+         which is what a net11.0 application gets from NuGet. -->
+    <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
     <IsPackable>false</IsPackable>
     <!-- Friend of the signed core assembly (InternalsVisibleTo), so signed with the same key. -->
     <SignAssembly>true</SignAssembly>
@@ -10,10 +12,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="NUnit" Version="3.14.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="6.3.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
   </ItemGroup>
 
   <ItemGroup>

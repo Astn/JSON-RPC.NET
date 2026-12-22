@@ -10,7 +10,7 @@ Its built-in serializer works on its own; companion packages add Json.NET,
 `System.Text.Json` or ASP.NET Core hosting.
 The built-in tokenizer is a port of [jsmn](https://github.com/zserge/jsmn) by Serge A. Zaitsev (MIT); the notice ships in the package as `THIRD-PARTY-NOTICES.txt`.
 
-Targets `netstandard2.0`, `netstandard2.1`, `net8.0` and `net10.0`.
+Targets `netstandard2.0`, `netstandard2.1`, `net8.0` and `net10.0`, and is tested on .NET 8, .NET 10 and .NET 11.
 This is a server library, with no client proxies or server-to-client calls.
 
 ## Install
@@ -31,7 +31,7 @@ The `#:sdk` and `#:package` directives select the web SDK and package.
 
 ```csharp
 #:sdk Microsoft.NET.Sdk.Web
-#:package AustinHarris.JsonRpc.AspNetCore@2.0.1
+#:package AustinHarris.JsonRpc.AspNetCore@2.0.2
 
 using AustinHarris.JsonRpc;
 using AustinHarris.JsonRpc.AspNetCore;

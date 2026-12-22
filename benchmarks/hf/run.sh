@@ -27,6 +27,13 @@ git clone https://github.com/Astn/JSON-RPC.NET.git "$work"
 # A branch, tag or full hash is fetched; anything else (a short hash) is resolved from the full clone.
 git -C "$work" fetch origin "$ref" && git -C "$work" checkout --detach FETCH_HEAD || git -C "$work" checkout --detach "$ref"
 cd "$work"
+# The image has the .NET 10 SDK and runtime. The harness targets net10.0, so that runtime stays; the SDK that the
+# checked-out global.json asks for is added when the image does not satisfy it.
+if ! dotnet --version >/dev/null 2>&1; then
+  curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+  bash /tmp/dotnet-install.sh --jsonfile global.json --install-dir "$(dirname "$(readlink -f "$(command -v dotnet)")")" --no-path
+  dotnet --version
+fi
 dotnet build -c Release TestServer_Console -nodeReuse:false
 if [[ $profile == publish ]]; then
   dotnet build -c Release benchmarks/Baseline -nodeReuse:false

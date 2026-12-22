@@ -21,14 +21,14 @@ All four packages are MIT licensed and ship together with the same version numbe
 | --- | --- |
 | `netstandard2.0` | .NET Framework 4.6.1+, .NET Core 2.0+, Mono 5.4+, Xamarin, Unity 2018.1+ |
 | `netstandard2.1` | .NET Core 3.0+, Mono 6.4+, Xamarin |
-| `net8.0` | .NET 8 (LTS) |
-| `net10.0` | .NET 10 (LTS) |
+| `net8.0` | .NET 8 (out of support since 2026-11-10) and .NET 9 (likewise) |
+| `net10.0` | .NET 10 (LTS) and .NET 11 |
 
 `AustinHarris.JsonRpc.AspNetCore` targets `net8.0` and `net10.0`.
 
-The "Covers" column is what each target framework admits, not what is tested. CI runs the test suite on `net8.0` and `net10.0`; the WebAssembly sample is built in CI and run by hand. The other runtimes can load the `netstandard` assets but are not part of the test matrix. On .NET Framework, 4.7.2 or later avoids the binding redirects that 4.6.1 to 4.7.1 need for `netstandard2.0` libraries.
+The "Covers" column is what each target framework admits, not what is tested. CI runs the test suite on .NET 8, .NET 10 and .NET 11; the WebAssembly sample is built in CI and run by hand. The other runtimes can load the `netstandard` assets but are not part of the test matrix. On .NET Framework, 4.7.2 or later avoids the binding redirects that 4.6.1 to 4.7.1 need for `netstandard2.0` libraries.
 
-Dependencies at 2.0.0: none on `net8.0` and `net10.0`; on `netstandard` only, `System.Memory` 4.6.3, and `netstandard2.0` also references `System.Threading.Tasks.Extensions` 4.5.0 for `ValueTask`. The Newtonsoft package depends on Newtonsoft.Json 13.0.4 and the System.Text.Json package on System.Text.Json 10.0.3.
+Dependencies: none on `net8.0` and `net10.0`; on `netstandard` only, `System.Memory` 4.6.3, and `netstandard2.0` also references `System.Threading.Tasks.Extensions` 4.5.0 for `ValueTask`. The Newtonsoft package depends on Newtonsoft.Json 13.0.4 and the System.Text.Json package on System.Text.Json 10.0.16, except on `net10.0`, where the runtime supplies it.
 
 The core uses no reflection emit. The WebAssembly sample runs under the configurations listed in [samples/WasmHost/README.md](../samples/WasmHost/README.md); it validates neither `PublishTrimmed` nor `PublishAot`, which are unsupported: services and their `[JsonRpcMethod]` members are found by reflection and the invokers are compiled expression trees.
 

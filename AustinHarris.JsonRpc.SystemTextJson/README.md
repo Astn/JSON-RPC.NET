@@ -14,8 +14,8 @@ response buffer.
 dotnet add package AustinHarris.JsonRpc.SystemTextJson
 ```
 
-Targets `netstandard2.0`, `netstandard2.1`, `net8.0` and `net10.0`; depends on System.Text.Json 10.0.3 and the
-`AustinHarris.JsonRpc` core package.
+Targets `netstandard2.0`, `netstandard2.1`, `net8.0` and `net10.0`; depends on the `AustinHarris.JsonRpc` core package
+and, below `net10.0`, on System.Text.Json 10.0.16. On .NET 10 and later the runtime supplies System.Text.Json.
 
 ## Use
 

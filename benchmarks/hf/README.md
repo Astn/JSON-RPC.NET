@@ -5,7 +5,7 @@ These scripts run the TestServer_Console benchmarks on a [Hugging Face Jobs](htt
 ## Scripts
 
 - `launch.sh <ref> <flavor> [runs|publish]` starts a detached job on `<flavor>` (for example `cpu-performance`) in the `mcr.microsoft.com/dotnet/sdk:10.0` image, with a two-hour timeout. `<ref>` is a branch, tag or commit. It needs the `hf` CLI, logged in.
-- `run.sh <ref> [runs|publish]` is what the job runs: it clones the repository, checks out `<ref>`, builds in Release and runs the harness. The core count comes from the cgroup CPU quota when there is one, else `nproc`.
+- `run.sh <ref> [runs|publish]` is what the job runs: it clones the repository, checks out `<ref>`, installs the SDK its `global.json` pins if the image lacks it, builds in Release and runs the harness. The core count comes from the cgroup CPU quota when there is one, else `nproc`.
 - `fetch.py <job id> <out dir> [--log <file>]` reads the job's log (`hf jobs logs`, or a saved log with `--log`) and writes `job.log`, `job-id.txt`, every framed JSON file, and each framed run's console output as `<mode>-<run>.txt` with the colour codes removed.
 
 ## Profiles

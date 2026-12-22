@@ -14,7 +14,7 @@ alongside it.
 
 | Version | Supported |
 | --- | --- |
-| 2.x | yes, on the tested targets (`net8.0` and `net10.0`; the `netstandard` assets are untested) |
+| 2.x | yes, on the tested targets (.NET 8, .NET 10 and .NET 11; the `netstandard` assets are untested) |
 | 1.x | no: no further 1.x releases are planned |
 
 ## What the library does and does not do

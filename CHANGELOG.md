@@ -8,6 +8,17 @@ the package pages on NuGet link here.
 Versions follow [Semantic Versioning](https://semver.org/) for the public API and the documented wire
 behaviour: a breaking change to either means a new major version.
 
+## 2.0.2 (2026-12-22)
+
+### Security
+
+- `AustinHarris.JsonRpc.SystemTextJson` depends on System.Text.Json 10.0.16 instead of 10.0.3. Versions 10.0.0 to 10.0.15 have two high-severity denial-of-service vulnerabilities, [CVE-2026-136570](https://github.com/advisories/GHSA-mr7c-36pq-2g89) (unbounded caching of property names) and [CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (excessive CPU on crafted input). This reaches applications on .NET 8, .NET 9 and the `netstandard` assets. On .NET 10 and later System.Text.Json comes from the runtime, not from this package: update the runtime to 10.0.16, 11.0.1 or later. The other three packages do not depend on System.Text.Json.
+
+### Changed
+
+- The test suite also runs on .NET 11, in CI on Windows and Linux. The packages have no `net11.0` target; a .NET 11 application uses the `net10.0` assets. The repository builds with the .NET 11 SDK.
+- `CONTRIBUTING.md` lists the checks a change and a release have to pass.
+
 ## 2.0.1 (2026-09-28)
 
 ### Fixed
