@@ -4,7 +4,7 @@
         <Company>Austin Harris</Company>
         <Authors>Austin Harris</Authors>
         <Product>Json-Rpc.Net Core</Product>
-        <Description>High-throughput JSON-RPC 2.0 server library for .NET Standard 2.0 through .NET 11: UTF-8 bytes in and out, no JSON library dependency, with Json.NET, System.Text.Json and ASP.NET Core hosting as companion packages.</Description>
+        <Description>Turn your .NET methods into an API that any language can call. A fast JSON-RPC 2.0 server library with no JSON library dependency, for .NET Standard 2.0 through .NET 11. Companion packages add ASP.NET Core hosting, Json.NET and System.Text.Json.</Description>
         <VersionPrefix>2.0.2</VersionPrefix>
         <Copyright>Austin Harris</Copyright>
         <PackageProjectUrl>https://astn.github.io/JSON-RPC.NET/</PackageProjectUrl>
