@@ -44,7 +44,7 @@ TYPST_VERSION = "0.14"
 # (output file, source Markdown, page title, label in the page list, group, description)
 PAGES = [
     ("index.html", "README.md", "JSON-RPC.NET", "Overview", "Guide",
-     "A high performance JSON-RPC 2.0 server for .NET: bytes in, bytes out, pluggable serializers, Kestrel hosting."),
+     "Turn your .NET methods into an API that any language can call: a fast JSON-RPC 2.0 server library for HTTP, TCP, named pipes and your own transport."),
     ("reference.html", "docs/reference.md", "API and hosting reference", "API reference", "Guide",
      "Detailed binding, hosting, async, session, configuration and security behavior for JSON-RPC.NET."),
     ("changelog.html", "CHANGELOG.md", "What is new", "What is new", "Guide",
@@ -53,6 +53,8 @@ PAGES = [
      "What a 1.x server must change to build against 2.0, what clients will see on the wire, and what behaves differently inside the server."),
     ("obsoletions.html", "docs/obsoletions.md", "Obsoletions", "Obsoletions", "Guide",
      "Warning-level obsolete members, their replacements, diagnostic IDs and planned removal in 3.0."),
+    ("benchmarks.html", "docs/benchmarks.md", "Benchmarks", "Benchmarks", "Guide",
+     "Every published throughput and allocation result for JSON-RPC.NET, how it was measured, and what it does not show."),
     ("serializers.html", "docs/serializers.md", "Serializers", "Serializers", "Guide",
      "How the built-in, Json.NET and System.Text.Json serializers differ, and how to configure or write one."),
     ("aspnetcore.html", "AustinHarris.JsonRpc.AspNetCore/README.md", "ASP.NET Core hosting", "ASP.NET Core hosting", "Packages",
@@ -117,6 +119,8 @@ def highlight_code(page: str) -> str:
         except ClassNotFound:
             lexer = get_lexer_by_name("text", stripnl=False)
         code = highlight(body, lexer, formatter).rstrip("\n")
+        # The C# lexer does not know the `#:` directives of file-based apps; do not box them as errors.
+        code = code.replace('<span class="err">', "<span>")
         return f'<pre><code class="language-{lang}">{code}</code></pre>'
 
     return CODE.sub(repl, page)

@@ -1,20 +1,19 @@
-"""Renders the benchmark charts (SVG, light and dark), the explorer page and the README tables from benchmarks.json.
+"""Renders the benchmark charts (SVG, light and dark), the explorer page and the published tables from benchmarks.json.
 
-    python benchmarks/charts/render.py            # write every output next to this file and the README tables
+    python benchmarks/charts/render.py            # write every output next to this file and the Markdown tables
     python benchmarks/charts/render.py --check    # render in memory and fail if a committed output differs
 
 benchmarks.json is the canonical data: the measured fields that ingest.py folds in from a results directory, the
 hand-maintained labels, notes and captions, plus an index of the connection-sweep runs (sweep*.json, one file per
 `TestServer_Console --sweep 2 <file>`), which are summarised to low, high and median per cell here. Hand fields may
 carry placeholders ({workers}, {batch}, {us}, {p:<series id>}, ...) that load() fills from the measured fields. Each
-README table that mirrors a set sits between `<!-- benchmarks:<name> -->` and `<!-- /benchmarks:<name> -->` markers
+table that mirrors a set, in docs/benchmarks.md and the READMEs, sits between `<!-- benchmarks:<name> -->` and `<!-- /benchmarks:<name> -->` markers
 and is generated here, as are the chart alt texts; `--check` fails when a committed table, alt text, chart or the
-explorer differs from the data, and every published string must appear in the README, so a number cannot change in
+explorer differs from the data, and every published string must appear in docs/benchmarks.md, so a number cannot change in
 one place only. Every range drawn is the observed low and high over the stated runs, as a capped interval; a lone value
 is a marker. GitHub serves README images as plain <img>, so the SVGs carry everything a reader needs and the explorer
 page (inline SVG, vanilla JavaScript, the same summaries embedded) supplies the toggles and exact values. Plain
 Python, standard library only.
-Design notes: docs/reviews/2026-09-23_codex-astra-charts.md.
 """
 import argparse
 import glob
@@ -750,9 +749,18 @@ def explorer(data):
 
 # ---------------------------------------------------------------- README tables
 
-# The generated blocks each README carries, in no particular order; every one must be present exactly once.
-README_BLOCKS = {"README.md": ["summary", "headline", "sync", "async", "legacy", "kestrel", "compare", "inprocess"],
+# The generated blocks each Markdown file carries, in no particular order; every one must be present exactly once.
+BENCHMARKS_PAGE = "docs/benchmarks.md"  # carries every table and every chart
+README_BLOCKS = {BENCHMARKS_PAGE: ["summary", "headline", "sync", "async", "legacy", "kestrel", "compare", "inprocess"],
+                 "README.md": ["compare"],
                  "Json-Rpc/README.md": ["headline"]}
+# The charts whose alt text is generated in the other files.
+README_CHARTS = {"README.md": ["compare-streamjsonrpc"]}
+# The figures the other files quote in their prose, as (set, series, field).
+README_QUOTES = {"README.md": [("kestrel", "ours-tcp", "published"), ("kestrel", "ours-http-1", "published"),
+                               ("kestrel", "ours-http-100", "published"), ("headline", "headline-20-string", "against"),
+                               ("headline", "headline-20-sync", "against")],
+                 "Json-Rpc/README.md": [("kestrel", "ours-tcp", "published")]}
 MARKER = re.compile(r"<!-- (/?)benchmarks:([a-z0-9-]+) -->")
 
 
@@ -798,7 +806,7 @@ def readme_blocks(data):
 
 
 def readme_alts(data):
-    """The alt text of each chart image in README.md, by chart stem, from the sets' `alt` templates."""
+    """The alt text of each chart image, by chart stem, from the sets' `alt` templates."""
     return {stem: data["sets"][key]["alt"] for stem, _, key in CHARTS if "alt" in data["sets"][key]}
 
 
@@ -829,7 +837,7 @@ def split_blocks(body, where):
 
 
 def alt_pattern(stem):
-    return re.compile(r'(<img alt=")([^"]*)(" src="benchmarks/charts/' + re.escape(stem) + r'\.svg">)')
+    return re.compile(r'(<img alt=")([^"]*)(" src="(?:\.\./)*benchmarks/charts/' + re.escape(stem) + r'\.svg">)')
 
 
 def rewrite_readme(body, blocks, names, alts, where):
@@ -873,16 +881,17 @@ def readme_outputs(data):
         path = os.path.join(ROOT, *rel.split("/"))
         with open(path, encoding="utf-8", newline="") as f:
             body = f.read()
-        new, changed = rewrite_readme(body, blocks, names, alts if rel == "README.md" else {}, rel)
+        used = alts if rel == BENCHMARKS_PAGE else {stem: alts[stem] for stem in README_CHARTS.get(rel, [])}
+        new, changed = rewrite_readme(body, blocks, names, used, rel)
         result[rel] = (body, new, changed)
     return result
 
 
 def check_readme(data):
-    """Every published string in the data must appear in the README it was transcribed from."""
+    """Every published string in the data must appear in the page it was transcribed from."""
     problems = []
     for key, st in data["sets"].items():
-        readme = os.path.join(ROOT, "samples", "WasmHost", "README.md") if key == "wasm" else os.path.join(ROOT, "README.md")
+        readme = os.path.join(ROOT, "samples", "WasmHost", "README.md") if key == "wasm" else os.path.join(ROOT, *BENCHMARKS_PAGE.split("/"))
         with open(readme, encoding="utf-8") as f:
             body = f.read()
         for s in st["series"]:
@@ -894,15 +903,14 @@ def check_readme(data):
             for pub in pubs:
                 if pub not in body:
                     problems.append(f"{key}/{s['id']}: {pub!r} is not in {os.path.relpath(readme, ROOT)}")
-    # The NuGet README repeats the headline table (a generated block) and quotes the Kestrel TCP figure.
-    nuget = os.path.join(ROOT, "Json-Rpc", "README.md")
-    with open(nuget, encoding="utf-8") as f:
-        body = f.read()
-    wanted = [(f"headline/{s['id']}", v) for s in data["sets"]["headline"]["series"] for v in (s["published"], s.get("against")) if v]
-    wanted += [(f"kestrel/{s['id']}", s["published"]) for s in data["sets"]["kestrel"]["series"] if s["id"] == "ours-tcp"]
-    for where, pub in wanted:
-        if pub not in body:
-            problems.append(f"{where}: {pub!r} is not in Json-Rpc/README.md")
+    # The READMEs repeat a table each (generated blocks, compared by readme_outputs) and quote these figures in prose.
+    for rel, quotes in README_QUOTES.items():
+        with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
+            prose = "".join(re.split(r"<!-- benchmarks:.*?<!-- /benchmarks:[a-z0-9-]+ -->", f.read(), flags=re.DOTALL))
+        for key, sid, field in quotes:
+            pub = next(s for s in data["sets"][key]["series"] if s["id"] == sid)[field]
+            if pub not in prose:
+                problems.append(f"{key}/{sid}: {pub!r} is not in the text of {rel}")
     return problems
 
 
@@ -921,7 +929,7 @@ def check_outputs(outputs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--check", action="store_true", help="render in memory and fail if any committed output or README figure disagrees")
+    ap.add_argument("--check", action="store_true", help="render in memory and fail if any committed output or published figure disagrees")
     args = ap.parse_args(argv)
     try:
         data = load()
@@ -952,7 +960,7 @@ def main(argv=None):
     for p in problems:
         print("check:", p, file=sys.stderr)
     if not problems:
-        print(f"data revision {data['revision']}: all outputs and README figures agree" if args.check else f"data revision {data['revision']}")
+        print(f"data revision {data['revision']}: all outputs and published figures agree" if args.check else f"data revision {data['revision']}")
     return 1 if problems else 0
 
 

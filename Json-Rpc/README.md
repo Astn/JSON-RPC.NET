@@ -1,17 +1,41 @@
 # `AustinHarris.JsonRpc`
 
-`AustinHarris.JsonRpc` is a JSON-RPC 2.0 server library for .NET.
-Give it a UTF-8 request document and receive the response document: bytes in, bytes out.
-It handles parsing, method dispatch, parameter binding, batches and error responses.
-You supply the transport.
+**Turn your .NET methods into an API that any language can call.**
 
-The core has no JSON library dependency.
-Its built-in serializer works on its own; companion packages add Json.NET,
-`System.Text.Json` or ASP.NET Core hosting.
+JSON-RPC.Net is a fast, MIT-licensed [JSON-RPC 2.0](https://www.jsonrpc.org/specification) server library.
+You register an ordinary C# method, and clients call it by name with a small JSON message over HTTP, TCP, a named pipe or a connection you already have.
+
+```csharp
+ServiceBinder.BindMethod("greet", (string who) => "hello " + who);
+```
+
+A client sends the first line and gets the second one back:
+
+```json
+{"jsonrpc":"2.0","method":"greet","params":["Ada"],"id":1}
+{"jsonrpc":"2.0","result":"hello Ada","id":1}
+```
+
+## Why use it
+
+- **Ship an API in minutes.** One line or one attribute exposes a method. There are no controllers, schema files or generated code to maintain.
+- **Reach any client.** If it can send JSON, it can call your service: a script, a web page, a mobile app or another backend.
+- **Host it anywhere.** The same service runs in ASP.NET Core, behind a raw socket or named pipe, inside a desktop app, or in the browser with Blazor WebAssembly.
+- **Get more from each server.** It answered 18.5 M calls per second over TCP on one 32-core machine. [See the numbers](https://astn.github.io/JSON-RPC.NET/benchmarks.html).
+- **Start from safe defaults.** Unexpected exception details stay on the server, and oversized or deeply nested requests are rejected.
+- **Keep your JSON library.** The core needs none. Add Json.NET or System.Text.Json when you want their converters and options.
+
+Not sure it suits your project? [Is it a good fit?](https://astn.github.io/JSON-RPC.NET/#is-it-a-good-fit) says when StreamJsonRpc, gRPC or minimal APIs is the better choice.
+
+## Which package
+
+- **For a web service**, install [`AustinHarris.JsonRpc.AspNetCore`](https://www.nuget.org/packages/AustinHarris.JsonRpc.AspNetCore). It brings this package with it and adds HTTP endpoints and raw Kestrel connections.
+- **For your own transport**, install this package. Give it a UTF-8 request document and receive the response document; it handles parsing, method dispatch, parameter binding, batches and error responses.
+
 The built-in tokenizer is a port of [jsmn](https://github.com/zserge/jsmn) by Serge A. Zaitsev (MIT); the notice ships in the package as `THIRD-PARTY-NOTICES.txt`.
 
 Targets `netstandard2.0`, `netstandard2.1`, `net8.0` and `net10.0`, and is tested on .NET 8, .NET 10 and .NET 11.
-This is a server library, with no client proxies or server-to-client calls.
+This is the server side only, with no client proxies or server-to-client calls.
 
 ## Install
 
@@ -155,7 +179,7 @@ The asynchronous byte row uses methods that complete inline.
 For Kestrel TCP with 256 requests in flight per connection and `EnableAsyncMethods = false`,
 the measured figure is 18.5 M RPC/s on loopback, with clients and server on the same machine.
 
-See the [benchmark tables](https://astn.github.io/JSON-RPC.NET/#benchmarks) for conditions
+See the [benchmark tables](https://astn.github.io/JSON-RPC.NET/benchmarks.html) for conditions
 and the [benchmark explorer](https://astn.github.io/JSON-RPC.NET/benchmarks/charts/explorer.html) for the data.
 
 ## Companion packages
