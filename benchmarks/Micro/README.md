@@ -1,6 +1,6 @@
 # Micro-benchmarks
 
-BenchmarkDotNet timings of one request on one core, per request shape, with an allocation column. Use these to judge a change to the dispatch path; use `TestServer_Console --sync` for throughput under load and the tables in the [main README](../../README.md#benchmarks).
+BenchmarkDotNet timings of one request on one core, per request shape, with an allocation column. Use these to judge a change to the dispatch path; use `TestServer_Console --sync` for throughput under load and the tables on the [benchmarks page](../../docs/benchmarks.md).
 
 ```bash
 dotnet run -c Release --project benchmarks/Micro -- --filter '*'

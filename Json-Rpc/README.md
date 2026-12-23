@@ -155,7 +155,7 @@ The asynchronous byte row uses methods that complete inline.
 For Kestrel TCP with 256 requests in flight per connection and `EnableAsyncMethods = false`,
 the measured figure is 18.5 M RPC/s on loopback, with clients and server on the same machine.
 
-See the [benchmark tables](https://astn.github.io/JSON-RPC.NET/#benchmarks) for conditions
+See the [benchmark tables](https://astn.github.io/JSON-RPC.NET/benchmarks.html) for conditions
 and the [benchmark explorer](https://astn.github.io/JSON-RPC.NET/benchmarks/charts/explorer.html) for the data.
 
 ## Companion packages

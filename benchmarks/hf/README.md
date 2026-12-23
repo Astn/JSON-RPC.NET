@@ -1,6 +1,6 @@
 # Benchmarks on Hugging Face Jobs
 
-These scripts run the TestServer_Console benchmarks on a [Hugging Face Jobs](https://huggingface.co/docs/huggingface_hub/guides/jobs) machine and bring the results back. The published figures in the repository README come from the `publish` profile on a `cpu-performance` host.
+These scripts run the TestServer_Console benchmarks on a [Hugging Face Jobs](https://huggingface.co/docs/huggingface_hub/guides/jobs) machine and bring the results back. The published figures on the [benchmarks page](../../docs/benchmarks.md) come from the `publish` profile on a `cpu-performance` host.
 
 ## Scripts
 
@@ -25,6 +25,6 @@ The gRPC rows of `--compare` and `--sweep` are kept in the results files and not
 
 ## Republishing
 
-To republish, run `benchmarks/hf/launch.sh <ref> cpu-performance publish`, then `python benchmarks/hf/fetch.py <job id> <dir>` to extract each run's JSON and text. `python benchmarks/charts/ingest.py <dir> --source <job id> --conditions "..."` folds the JSON into benchmarks.json and the sweep files, and `render.py` regenerates the charts, the explorer and the README tables between `<!-- benchmarks:... -->` markers. `render.py --check` fails when any of them is stale.
+To republish, run `benchmarks/hf/launch.sh <ref> cpu-performance publish`, then `python benchmarks/hf/fetch.py <job id> <dir>` to extract each run's JSON and text. `python benchmarks/charts/ingest.py <dir> --source <job id> --conditions "..."` folds the JSON into benchmarks.json and the sweep files, and `render.py` regenerates the charts, the explorer and the tables in `docs/benchmarks.md` and the READMEs between `<!-- benchmarks:... -->` markers. `render.py --check` fails when any of them is stale.
 
 The same files come from a local run: set `JSONRPC_BENCH_RESULTS=<dir>` (and optionally `JSONRPC_BENCH_RUN=<n>` and `JSONRPC_BENCH_COMMIT=<sha>`) before running a mode.
